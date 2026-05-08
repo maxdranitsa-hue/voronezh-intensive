@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Интенсив для медицинских клиник — Воронеж, 4 июня · 8 Digital</title>
+<meta name="description" content="Однодневный практический интенсив по ИИ для руководителей медицинских клиник. 4 июня, Воронеж. До 30 человек. Каждый уносит 9 готовых инструментов под свою клинику." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          mono: ['Geist Mono', 'monospace'],
+        },
+        colors: {
+          cream: '#F4F4F1',
+          warm: '#EDEEE8',
+          ink: '#0A0B12',
+          deepblue: '#171B3D',
+          accent: '#3B5BFF',
+          glow: '#5B7BFF',
+          brand: '#E5142A',
+          emerald: '#10B981',
+          amber: '#F59E0B',
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #F4F4F1;
+    overflow-x: hidden;
+    color: #0A0B12;
+  }
+
+  /* Halftone */
+  .halftone {
+    background-image: radial-gradient(circle at 1px 1px, rgba(91, 123, 255, 0.55) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .halftone-light {
+    background-image: radial-gradient(circle at 1px 1px, rgba(10, 11, 18, 0.18) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+  .halftone-warm {
+    background-image: radial-gradient(circle at 1px 1px, rgba(91, 123, 255, 0.30) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+  .halftone-mask-right {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 50%, black 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 50%, black 100%);
+  }
+  .halftone-mask-bottom {
+    -webkit-mask-image: linear-gradient(to top, black 0%, black 50%, transparent 100%);
+            mask-image: linear-gradient(to top, black 0%, black 50%, transparent 100%);
+  }
+  .halftone-mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 30%, transparent 80%);
+            mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  /* Hero — local glow only on the right side, not full mesh */
+  .hero-bg {
+    background: linear-gradient(180deg, #0A0B12 0%, #0F1224 60%, #0A0B12 100%);
+  }
+  .hero-glow-right {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(59, 91, 255, 0.45) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(20,23,52,0.85) 0%, rgba(10,11,18,0.92) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(91,123,255,0.18);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.65), inset 0 1px 0 rgba(91,123,255,0.20);
+  }
+  .glass:hover {
+    border-color: rgba(91,123,255,0.40);
+    box-shadow: 0 30px 60px -15px rgba(91,123,255,0.30), inset 0 1px 0 rgba(91,123,255,0.30);
+  }
+
+  .gradient-border {
+    position: relative;
+    background: rgba(10,11,18,0.7);
+    border-radius: 24px;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(91,123,255,0.7), rgba(255,255,255,0.1) 40%, rgba(120,60,255,0.6));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .lift { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease; }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -15px rgba(91,123,255,0.25); }
+  .lift-light { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease, border-color 0.3s ease; }
+  .lift-light:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(10,11,18,0.15); border-color: rgba(59,91,255,0.4); }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1.0; transform: scale(1.08); }
+  }
+  .animate-glow-pulse { animation: glowPulse 4s ease-in-out infinite; }
+
+  @keyframes redPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+    50%      { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+  }
+  .red-pulse { animation: redPulse 2s ease-in-out infinite; }
+
+  @keyframes orbit {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(40px, -30px); }
+    50%  { transform: translate(0, -60px); }
+    75%  { transform: translate(-40px, -30px); }
+    100% { transform: translate(0, 0); }
+  }
+  .animate-orbit { animation: orbit 30s linear infinite; }
+
+  @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes rotateRev  { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  .animate-rotate-slow { animation: rotateSlow 60s linear infinite; }
+  .animate-rotate-rev  { animation: rotateRev 80s linear infinite; }
+
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .btn-shimmer {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F0F0FF 50%, #FFFFFF 100%);
+    background-size: 200% 100%;
+    animation: shimmer 5s linear infinite;
+  }
+
+  @keyframes sparkleFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    50%      { transform: translateY(-12px) rotate(180deg); opacity: 1; }
+  }
+  .sparkle { animation: sparkleFloat 6s ease-in-out infinite; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform .3s ease; }
+
+  input:focus, button:focus { outline: none; }
+  input::placeholder { font-weight: 400; }
+
+  .num-gradient {
+    background: linear-gradient(180deg, #FFFFFF 0%, #8FA0FF 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .num-gradient-light {
+    background: linear-gradient(180deg, #1F2937 0%, #3B5BFF 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #3B5BFF 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-tag-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+  }
+  .section-tag-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background: rgba(10,11,18,0.05);
+    border: 1px solid rgba(10,11,18,0.10);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(10,11,18,0.7);
+  }
+
+  /* Hero badge with red dot for urgency */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.10);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(91,123,255,0.20);
+  }
+
+  /* Logo grid item */
+  .logo-tile {
+    background: #FFFFFF;
+    border: 1px solid rgba(10,11,18,0.06);
+    border-radius: 20px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: all 0.3s ease;
+  }
+  .logo-tile:hover { border-color: rgba(10,11,18,0.15); transform: translateY(-3px); box-shadow: 0 20px 40px -15px rgba(10,11,18,0.12); }
+  .logo-tile img { height: 36px; width: auto; }
+  .logo-tile span { font-weight: 600; font-size: 1.4rem; color: #0A0B12; letter-spacing: -0.02em; line-height: 1; }
+  @media (max-width: 640px) {
+    .logo-tile img { height: 28px; }
+    .logo-tile span { font-size: 1.1rem; }
+  }
+
+  /* Light card */
+  .light-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(10,11,18,0.06);
+    border-radius: 24px;
+    padding: 32px;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .light-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -15px rgba(10,11,18,0.18); }
+
+  /* Premium icon — gradient bg, white icon */
+  .icon-premium {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3B5BFF 0%, #8B5CF6 100%);
+    box-shadow: 0 12px 30px -8px rgba(59,91,255,0.40), inset 0 1px 0 rgba(255,255,255,0.25);
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .icon-amber  { background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%); box-shadow: 0 12px 30px -8px rgba(245,158,11,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-emerald{ background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%); box-shadow: 0 12px 30px -8px rgba(16,185,129,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-violet { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); box-shadow: 0 12px 30px -8px rgba(139,92,246,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-cyan   { background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%); box-shadow: 0 12px 30px -8px rgba(6,182,212,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-rose   { background: linear-gradient(135deg, #F43F5E 0%, #F59E0B 100%); box-shadow: 0 12px 30px -8px rgba(244,63,94,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-green  { background: linear-gradient(135deg, #22C55E 0%, #10B981 100%); box-shadow: 0 12px 30px -8px rgba(34,197,94,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-indigo { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%); box-shadow: 0 12px 30px -8px rgba(99,102,241,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .icon-orange { background: linear-gradient(135deg, #FB923C 0%, #EF4444 100%); box-shadow: 0 12px 30px -8px rgba(251,146,60,0.40), inset 0 1px 0 rgba(255,255,255,0.25); }
+
+  /* Bento light artifact card */
+  .artifact-light {
+    background: #FFFFFF;
+    border: 1px solid rgba(10,11,18,0.06);
+    border-radius: 24px;
+    padding: 28px;
+    transition: all .4s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .artifact-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59,91,255,0.06), transparent 60%);
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .artifact-light:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59,91,255,0.30);
+    box-shadow: 0 30px 60px -15px rgba(59,91,255,0.20);
+  }
+  .artifact-light:hover::before { opacity: 1; }
+
+  /* Speaker photo */
+  .speaker-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    background-image: url('speaker.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-color: #1a1f3a;
+  }
+
+  /* Result block — amber accent */
+  .result-block {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+    border: 1px solid rgba(245,158,11,0.30);
+    border-radius: 32px;
+    box-shadow: 0 30px 60px -20px rgba(245,158,11,0.20);
+  }
+
+  /* Stat counter */
+  .stat-num {
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #0A0B12;
+  }
+
+  /* Section divider */
+  .divider-vertical {
+    width: 1px;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(10,11,18,0.10), transparent);
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative hero-bg overflow-hidden text-white">
+  <div class="hero-glow-right"></div>
+  <!-- halftone only on right half -->
+  <div class="absolute inset-0 halftone halftone-mask-right opacity-90 pointer-events-none"></div>
+  <div class="orb animate-orbit" style="width:420px;height:420px;background:rgba(91,123,255,0.45);top:-50px;right:-80px;animation-duration:25s;"></div>
+  <div class="orb animate-orbit" style="width:280px;height:280px;background:rgba(120,60,255,0.30);bottom:-50px;right:30%;animation-duration:35s;animation-direction:reverse;"></div>
+
+  <!-- Top nav -->
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-7 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <img src="logos/8digital-light.svg" alt="8 Digital" class="h-8 w-auto">
+      <span class="hidden md:inline text-white/30 text-xl font-light">×</span>
+      <span class="hidden md:inline text-xs font-semibold tracking-[0.18em] uppercase text-white/70">Воронежский медфорум</span>
+    </div>
+    <a href="https://8digital.pro" class="text-sm text-white/70 hover:text-white transition flex items-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Все продукты 8 Digital
+    </a>
+  </div>
+
+  <!-- Hero content — auto height, not full viewport -->
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-20 grid lg:grid-cols-[1fr_440px] gap-12 lg:gap-16 items-center">
+
+    <div class="flex flex-col gap-6 max-w-[760px] reveal">
+      <!-- Brighter badge with red urgency dot -->
+      <span class="hero-badge self-start">
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-red-500 red-pulse"></span>
+        Интенсив · 4 июня · Воронеж
+      </span>
+
+      <h1 class="text-[60px] xs:text-[72px] md:text-[92px] lg:text-[108px] font-semibold leading-[0.95] tracking-[-0.045em]">
+        Интенсив<br>
+        для <span class="text-gradient-blue">клиник</span>
+        <span class="inline-block sparkle text-glow ml-2 align-middle">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+        </span>
+      </h1>
+
+      <p class="text-2xl xs:text-3xl md:text-[36px] lg:text-[40px] font-medium leading-[1.15] tracking-[-0.03em] opacity-90">
+        ИИ Superpowers 2026 в&nbsp;медицине
+      </p>
+
+      <p class="text-base xs:text-lg lg:text-[19px] font-medium opacity-85 max-w-[640px] leading-[1.5]">
+        Один день практики. <span class="font-semibold text-gradient-blue">9 готовых инструментов</span> под вашу клинику — от воронки и реактивации базы до базы знаний на регламентах. На следующий день после медицинского форума с поддержкой губернатора Воронежской области.
+      </p>
+    </div>
+
+    <!-- Form card -->
+    <div id="cta-top" class="reveal reveal-delay-2 gradient-border p-7 sm:p-8 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold tracking-widest uppercase opacity-80">Записаться · 1 поток</span>
+      </div>
+      <h3 data-form-title class="text-2xl font-semibold tracking-tight leading-snug">Оставьте контакты — позвоним и&nbsp;расскажем подробности</h3>
+      <form class="flex flex-col gap-3" data-lead-form>
+        <input name="name" type="text" required placeholder="ИМЯ" class="px-5 py-4 rounded-full bg-white/10 border border-white/15 placeholder-white/40 text-white text-sm font-medium tracking-wide focus:border-white/30 transition">
+        <input name="phone" type="tel" required placeholder="НОМЕР ТЕЛЕФОНА" class="px-5 py-4 rounded-full bg-white/10 border border-white/15 placeholder-white/40 text-white text-sm font-medium tracking-wide focus:border-white/30 transition">
+        <input name="telegram" type="text" placeholder="НИК В TELEGRAM (необязательно)" class="px-5 py-4 rounded-full bg-white/10 border border-white/15 placeholder-white/40 text-white text-sm font-medium tracking-wide focus:border-white/30 transition">
+        <button type="submit" class="mt-2 px-6 py-4 rounded-full btn-shimmer text-black font-semibold tracking-wide hover:scale-[1.01] transition">
+          ОСТАВИТЬ ЗАЯВКУ
+        </button>
+        <p class="text-xs opacity-60 leading-relaxed text-center">
+          Нажимая кнопку, вы соглашаетесь с <a href="#" class="underline hover:opacity-100">политикой обработки персональных данных</a>
+        </p>
+      </form>
+      <!-- Success state -->
+      <div data-lead-success class="hidden flex-col items-center text-center py-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mb-5">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h4 class="text-2xl font-semibold tracking-tight">Заявка принята</h4>
+        <p class="mt-3 text-sm opacity-75 leading-relaxed max-w-xs">
+          Свяжемся с вами в течение дня. Если хотите ускорить — напишите нам напрямую в Telegram, ваши данные уже будут в обращении.
+        </p>
+        <a data-tg-link href="https://t.me/DariaAI_marketing" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-black font-semibold tracking-wide hover:scale-[1.02] transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.464.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Перейти в Telegram
+        </a>
+        <button data-reset-form class="mt-3 text-xs opacity-50 hover:opacity-80 underline">Отправить ещё одну заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS + PLATFORM (unified) ===================== -->
+<section class="relative bg-white py-14 md:py-20 border-y border-ink/5 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-15 pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 md:gap-y-0 relative" id="stats-grid">
+      <div class="md:px-8 relative text-center md:text-left">
+        <div class="stat-num"><span data-counter="7.5" data-suffix="ч">7,5 ч</span></div>
+        <div class="text-sm text-ink/60 mt-3 leading-snug max-w-[200px] mx-auto md:mx-0">практики со своего ноутбука</div>
+        <div class="hidden md:block absolute right-0 top-2 bottom-2 w-px bg-ink/10"></div>
+      </div>
+      <div class="md:px-8 relative text-center md:text-left">
+        <div class="stat-num text-gradient-blue"><span data-counter="9">9</span></div>
+        <div class="text-sm text-ink/60 mt-3 leading-snug max-w-[200px] mx-auto md:mx-0">готовых инструментов под клинику</div>
+        <div class="hidden md:block absolute right-0 top-2 bottom-2 w-px bg-ink/10"></div>
+      </div>
+      <div class="md:px-8 relative text-center md:text-left">
+        <div class="stat-num"><span data-counter="30">30</span></div>
+        <div class="text-sm text-ink/60 mt-3 leading-snug max-w-[200px] mx-auto md:mx-0">руководителей в зале</div>
+        <div class="hidden md:block absolute right-0 top-2 bottom-2 w-px bg-ink/10"></div>
+      </div>
+      <div class="md:px-8 text-center md:text-left">
+        <div class="stat-num"><span data-counter="1">1</span></div>
+        <div class="text-sm text-ink/60 mt-3 leading-snug max-w-[200px] mx-auto md:mx-0">платформа — все нейросети в одном окне</div>
+      </div>
+    </div>
+
+    <!-- Connecting lines + central platform -->
+    <div class="relative mt-10 md:mt-16">
+      <!-- SVG converging lines (desktop only) -->
+      <svg class="hidden lg:block absolute inset-x-0 -top-2 w-full h-20 pointer-events-none" viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3B5BFF" stop-opacity="0"/>
+            <stop offset="1" stop-color="#3B5BFF" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+        <path d="M 150 0 Q 150 40 600 80" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <path d="M 450 0 Q 450 40 600 80" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <path d="M 750 0 Q 750 40 600 80" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <path d="M 1050 0 Q 1050 40 600 80" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <!-- arrow at center -->
+        <polygon points="600,80 595,72 605,72" fill="#3B5BFF"/>
+      </svg>
+
+      <!-- Platform pill -->
+      <div class="relative max-w-3xl mx-auto bg-ink rounded-3xl p-7 md:p-8 flex flex-col md:flex-row items-center justify-between gap-5 text-white overflow-hidden shadow-[0_30px_60px_-25px_rgba(91,123,255,0.45)]">
+        <div class="absolute inset-0 halftone halftone-mask-radial opacity-25 pointer-events-none"></div>
+        <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-accent/30 blur-3xl"></div>
+        <div class="relative flex items-center gap-4">
+          <img src="logos/8digital-light.svg" alt="8 Digital" class="h-9 w-auto">
+          <div class="hidden md:block w-px h-9 bg-white/15"></div>
+          <div>
+            <div class="text-base md:text-lg font-semibold">Всё на одной платформе</div>
+            <div class="text-xs md:text-sm opacity-70 mt-0.5">ChatGPT · Claude · Gemini · Perplexity · YandexGPT</div>
+          </div>
+        </div>
+        <a href="#cta" class="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-ink font-semibold text-sm hover:scale-[1.02] transition shrink-0">
+          Получить аккаунт
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOOLS ===================== -->
+<section class="relative bg-cream py-20 md:py-28">
+  <div class="absolute inset-0 halftone-light opacity-30 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 reveal">
+    <div class="text-center mb-16">
+      <span class="section-tag-light">Будем изучать и использовать</span>
+      <h2 class="mt-6 text-3xl md:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] max-w-3xl mx-auto leading-tight">
+        Все инструменты — в одном окне<br>платформы 8 Digital
+      </h2>
+      <p class="mt-5 text-base md:text-lg text-ink/65 max-w-2xl mx-auto">
+        Никаких 5 разных подписок. Платите за токены, получаете все нейросети сразу.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 max-w-6xl mx-auto">
+      <div class="logo-tile"><img src="logos/chatgpt.svg" alt="ChatGPT"><span>ChatGPT</span></div>
+      <div class="logo-tile"><img src="logos/claude.svg" alt="Claude"><span>Claude</span></div>
+      <div class="logo-tile"><img src="logos/gemini.svg" alt="Gemini"><span>Gemini</span></div>
+      <div class="logo-tile"><img src="logos/perplexity.svg" alt="Perplexity"><span>Perplexity</span></div>
+      <div class="logo-tile"><img src="logos/yandex.svg" alt="Yandex GPT"><span>YandexGPT</span></div>
+      <div class="logo-tile"><img src="logos/n8n.svg" alt="n8n"><span>n8n</span></div>
+      <div class="logo-tile"><img src="logos/excel.svg" alt="Excel"><span>Excel</span></div>
+      <div class="logo-tile"><img src="logos/sheets.svg" alt="Google Sheets"><span>Sheets</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== CONTEXT ===================== -->
+<section class="relative bg-warm py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone-warm opacity-25 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal">
+      <span class="section-tag-light mb-8">Контекст</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">
+        Пока ваша клиника<br>работает по-старому,<br>
+        <span class="num-gradient-light">соседняя считает выручку с&nbsp;ИИ</span>
+      </h2>
+      <p class="mt-8 text-lg md:text-xl max-w-3xl leading-relaxed text-ink/70">
+        ИИ перестал быть будущим. В 2026 году он заполняет медкарты с голоса, обзванивает пациентов вместо администратора, отвечает на отзывы за минуты и подсвечивает руководителю, где сливается выручка. Те, кто внедрит первыми, получают преимущество в команде, скорости решений и операционной экономике.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-16">
+      <div class="reveal lift-light light-card">
+        <div class="icon-premium icon-violet mb-6">
+          <!-- team / people -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="9" cy="8" r="3.5"/>
+            <circle cx="17" cy="9" r="2.8" opacity=".7"/>
+            <path opacity=".5" d="M2.5 19c.3-3.5 3-5.5 6.5-5.5s6.2 2 6.5 5.5c0 .3-.2.5-.5.5h-12c-.3 0-.5-.2-.5-.5z"/>
+            <path opacity=".4" d="M16 19c.3-2.6 2-4.4 4.5-4.4 1.1 0 2 .3 2.7.7-.6 2-2.4 3.7-4.7 3.7H16z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40">01</span>
+        <h3 class="mt-2 text-xl md:text-2xl font-semibold tracking-tight leading-snug">Делать больше меньшей командой</h3>
+        <p class="mt-3 text-sm md:text-base text-ink/65 leading-relaxed">Один маркетолог делает работу отдела. Один администратор закрывает в два раза больше звонков. Финансист собирает аналитику за полчаса вместо недели.</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift-light light-card">
+        <div class="icon-premium icon-emerald mb-6">
+          <!-- shield with check -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path opacity=".5" d="M12 2L4 5v7c0 5 3.4 9 8 10 4.6-1 8-5 8-10V5l-8-3z"/>
+            <path d="M9.2 12l1.7 1.7 4-4 1.4 1.4-5.4 5.4-3.1-3.1z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40">02</span>
+        <h3 class="mt-2 text-xl md:text-2xl font-semibold tracking-tight leading-snug">Процессы идут без человеческих ошибок</h3>
+        <p class="mt-3 text-sm md:text-base text-ink/65 leading-relaxed">ИИ-помощники следят за расписанием, обзванивают пациентов, готовят отчёты, отвечают на типовые вопросы — 24/7 без выгорания и без больничных.</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift-light light-card">
+        <div class="icon-premium icon-cyan mb-6">
+          <!-- chart with trend up -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <rect opacity=".4" x="3" y="14" width="4" height="6" rx="1"/>
+            <rect opacity=".55" x="10" y="9" width="4" height="11" rx="1"/>
+            <rect opacity=".75" x="17" y="11" width="4" height="9" rx="1"/>
+            <path d="M3 10l6-5 4 3 7-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 2h4v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40">03</span>
+        <h3 class="mt-2 text-xl md:text-2xl font-semibold tracking-tight leading-snug">Управлять клиникой по&nbsp;данным</h3>
+        <p class="mt-3 text-sm md:text-base text-ink/65 leading-relaxed">Загрузил Excel из CRM — увидел, где утекает выручка, кто из врачей простаивает, какие услуги не возвращают пациента.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AUDIENCE ===================== -->
+<section class="relative bg-cream py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-20 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal">
+      <span class="section-tag-light mb-8">Кому подойдёт</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">
+        Вам не нужно уметь<br>
+        <span class="num-gradient-light">программировать</span>
+      </h2>
+      <p class="mt-8 text-lg md:text-xl max-w-3xl leading-relaxed text-ink/70">
+        Интенсив рассчитан на тех, кто принимает решения в медицинской клинике и хочет внедрить ИИ в работу команды без длинного курса и технического жаргона.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-16">
+      <div class="reveal lift-light light-card">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-premium" style="width:44px;height:44px;border-radius:12px;">
+            <span class="text-base font-semibold">01</span>
+          </div>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight leading-snug">Собственники и&nbsp;главврачи</h3>
+        <ul class="mt-5 text-sm md:text-base text-ink/70 leading-relaxed space-y-2.5">
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Хотите видеть точки роста выручки в цифрах, а не на ощущениях</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Не понимаете, какие задачи в клинике уже сейчас закрывает ИИ</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Думаете о масштабировании сети без раздувания штата</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-1 lift-light light-card">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-premium" style="width:44px;height:44px;border-radius:12px;">
+            <span class="text-base font-semibold">02</span>
+          </div>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight leading-snug">Топ-менеджеры и&nbsp;руководители филиалов</h3>
+        <ul class="mt-5 text-sm md:text-base text-ink/70 leading-relaxed space-y-2.5">
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Хотите быть лидером ИИ-трансформации внутри клиники</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Видите, что конкуренты в городе уходят вперёд по скорости решений</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Готовы обучить команду и поднять продуктивность отдела</li>
+        </ul>
+      </div>
+      <div class="reveal reveal-delay-2 lift-light light-card">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-premium" style="width:44px;height:44px;border-radius:12px;">
+            <span class="text-base font-semibold">03</span>
+          </div>
+          <div class="h-px flex-1 bg-ink/10"></div>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight leading-snug">Маркетологи, HR&nbsp;и&nbsp;операционные директора</h3>
+        <ul class="mt-5 text-sm md:text-base text-ink/70 leading-relaxed space-y-2.5">
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Ищете инструменты, которые дадут результат уже в понедельник</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Хотите научиться ставить ИИ задачи на языке клиники</li>
+          <li class="flex gap-2"><span class="text-accent shrink-0">·</span>Нужен результат, который можно посчитать в деньгах</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAM ===================== -->
+<section id="program" class="relative bg-deepblue text-white py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone halftone-mask-bottom opacity-50 pointer-events-none"></div>
+  <div class="orb animate-glow-pulse" style="width:600px;height:600px;background:rgba(91,123,255,0.25);top:30%;left:-15%;animation-duration:6s;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-[1fr_400px] gap-10 items-end">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-accent/30 to-purple-500/30 border border-accent/40 text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-white shadow-[0_4px_20px_rgba(91,123,255,0.35)] mb-8">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Программа · 1 день · 10:00–17:30
+        </span>
+        <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-3xl">
+          Никакой теории —<br>
+          <span class="num-gradient">каждый блок завершается артефактом</span>
+        </h2>
+        <p class="mt-8 text-lg md:text-xl max-w-2xl leading-relaxed opacity-75">
+          Работаем со своего ноутбука на платформе 8 Digital. Все примеры — на медицинских кейсах.
+        </p>
+      </div>
+
+      <div class="reveal reveal-delay-2 hidden lg:flex items-center justify-center">
+        <div class="relative w-[360px] h-[360px]">
+          <svg class="absolute inset-0 w-full h-full animate-rotate-slow" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="170" stroke="rgba(91,123,255,0.3)" stroke-width="1" stroke-dasharray="2 6"/>
+            <circle cx="180" cy="180" r="170" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <g stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round">
+              <line x1="180" y1="10" x2="180" y2="22"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(30 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(60 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(90 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(120 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(150 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(180 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(210 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(240 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(270 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(300 180 180)"/>
+              <line x1="180" y1="10" x2="180" y2="22" transform="rotate(330 180 180)"/>
+            </g>
+          </svg>
+          <svg class="absolute inset-8 w-[calc(100%-64px)] h-[calc(100%-64px)] animate-rotate-rev" viewBox="0 0 296 296" fill="none">
+            <circle cx="148" cy="148" r="138" stroke="rgba(91,123,255,0.5)" stroke-width="1.5" stroke-dasharray="80 12 4 12"/>
+            <g fill="#5B7BFF">
+              <circle cx="148" cy="10" r="6"/><circle cx="246" cy="50" r="4"/><circle cx="286" cy="148" r="5"/><circle cx="246" cy="246" r="4"/>
+              <circle cx="148" cy="286" r="6"/><circle cx="50" cy="246" r="4"/><circle cx="10" cy="148" r="5"/><circle cx="50" cy="50" r="4"/>
+            </g>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center flex flex-col items-center">
+              <!-- Vertical 8, red brand color -->
+              <svg width="80" height="120" viewBox="0 0 80 120" fill="none">
+                <ellipse cx="40" cy="33" rx="33" ry="33" fill="#E5142A"/>
+                <ellipse cx="40" cy="87" rx="33" ry="33" fill="#E5142A"/>
+                <ellipse cx="40" cy="33" rx="11" ry="11" fill="#171B3D"/>
+                <ellipse cx="40" cy="87" rx="11" ry="11" fill="#171B3D"/>
+              </svg>
+              <div class="mt-3 text-xs font-mono tracking-widest uppercase opacity-70">блоков<br>+ сюрприз</div>
+              <div class="mt-3 text-xs font-mono opacity-50">10:00 — 17:30</div>
+            </div>
+          </div>
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-mono">10:00</div>
+          <div class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-mono">14:00</div>
+          <div class="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-mono">17:30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5 mt-16">
+
+      <div class="reveal lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 1</span>
+          <span class="text-xs font-mono opacity-60">50 мин · 10:20</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">Учимся разговаривать с ИИ как со своим сотрудником</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Что такое запрос и контекст простыми словами, без технических терминов</li>
+          <li>— Каждый пишет 5 рабочих запросов под реальные задачи своей клиники</li>
+          <li class="opacity-60 pt-2">— Артефакт: личная библиотека из 5 запросов</li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-1 lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 2</span>
+          <span class="text-xs font-mono opacity-60">55 мин · 11:10</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">Аналитика клиники по таблицам и данным</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Воронка пациента: где сливается выручка от лида до повторного визита</li>
+          <li>— Загрузка отчёта по выручке и расписанию — ИИ ищет аномалии и точки роста</li>
+          <li class="opacity-60 pt-2">— Артефакт: разбор отчёта со списком 3–5 точек слива</li>
+        </ul>
+      </div>
+
+      <div class="reveal lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 3</span>
+          <span class="text-xs font-mono opacity-60">45 мин · 12:20</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">Исследование рынка и конкурентов вашего города</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Конкуренты в Воронеже: цены, услуги, позиционирование</li>
+          <li>— Оценка нового направления перед запуском</li>
+          <li class="opacity-60 pt-2">— Артефакт: готовое исследование по своей нише</li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-1 lift relative overflow-hidden p-8 lg:p-9 rounded-3xl flex flex-col bg-gradient-to-br from-accent/30 to-purple-600/20 border border-white/15">
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-accent/30 blur-3xl animate-glow-pulse"></div>
+        <div class="absolute inset-0 halftone opacity-20 pointer-events-none"></div>
+        <div class="relative flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-80 tracking-widest">★ СЮРПРИЗ ДНЯ</span>
+          <span class="text-xs font-mono opacity-70">15 мин · 14:00</span>
+        </div>
+        <h3 class="relative text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">Технология, которая меняет правила</h3>
+        <p class="relative text-sm md:text-base opacity-90 leading-relaxed">
+          В середине дня — демонстрация технологии, которая в ближайшие 12 месяцев изменит работу любой клиники с пациентами. Большинство руководителей о ней слышали, никто пока не видел вживую. Покажем в зале на реальном примере.
+        </p>
+      </div>
+
+      <div class="reveal lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 4</span>
+          <span class="text-xs font-mono opacity-60">45 мин · 14:15</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">База знаний клиники, которую читает ИИ</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— На платформе 8 Digital создаём проект клиники</li>
+          <li>— Загружаем регламенты, протоколы, должностные, прайс</li>
+          <li class="opacity-60 pt-2">— Артефакт: рабочая база, которая отвечает сотрудникам за 5 секунд</li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-delay-1 lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 5</span>
+          <span class="text-xs font-mono opacity-60">60 мин · 15:00</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">ИИ для роста выручки клиники</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Реактивация старой базы пациентов: сегменты, тексты, календарь касаний</li>
+          <li>— Репутация: разбор отзывов на Яндекс.Картах и 2ГИС, готовые ответы</li>
+          <li>— Разбор записи звонка администратора по чек-листу</li>
+          <li>— Скрипты допродажи и сценарии возврата отменивших</li>
+        </ul>
+      </div>
+
+      <div class="reveal lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 6</span>
+          <span class="text-xs font-mono opacity-60">40 мин · 16:15</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">Личный разбор клиник в зале</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Аудит 5–6 клиник участников вживую: сайт, отзывы, конкуренты</li>
+          <li>— Методология аудита, которую вы примените к своей клинике вечером того же дня</li>
+        </ul>
+      </div>
+
+      <!-- Module 7 (final) — same style as others, no special accent -->
+      <div class="reveal reveal-delay-1 lift glass p-8 lg:p-9 rounded-3xl flex flex-col">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs font-mono opacity-60 tracking-widest">МОДУЛЬ 7</span>
+          <span class="text-xs font-mono opacity-60">35 мин · 16:55</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-4 leading-snug">План внедрения и Q&A</h3>
+        <ul class="text-sm md:text-base opacity-75 leading-relaxed space-y-2">
+          <li>— Каждый выписывает 3 инструмента, которые внедряет в команду на этой неделе</li>
+          <li>— Спецоффер на корпоративное обучение для участников</li>
+          <li>— Q&A и видеоотзывы пока эмоции свежие</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULT — separate amber block ===================== -->
+<section class="relative bg-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-15 pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8 reveal">
+    <div class="result-block p-10 md:p-16 relative overflow-hidden">
+      <!-- decorative amber blob -->
+      <div class="absolute -top-32 -right-20 w-96 h-96 rounded-full" style="background:radial-gradient(circle,rgba(245,158,11,0.30) 0%,transparent 70%);"></div>
+      <div class="absolute -bottom-32 -left-20 w-96 h-96 rounded-full" style="background:radial-gradient(circle,rgba(239,68,68,0.18) 0%,transparent 70%);"></div>
+
+      <div class="relative grid lg:grid-cols-[1fr_280px] gap-10 lg:gap-16 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-bold tracking-widest uppercase text-amber-700">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Главный результат дня
+          </span>
+          <h2 class="mt-6 text-3xl md:text-4xl lg:text-[52px] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
+            Уезжаете с готовым<br>
+            <span style="background:linear-gradient(135deg,#F59E0B 0%,#EF4444 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">планом действий на&nbsp;неделю</span>
+          </h2>
+          <p class="mt-6 text-base md:text-lg text-ink/70 leading-relaxed max-w-xl">
+            Не записи занятий и слайды на потом. К концу дня у каждого участника есть конкретные 3 инструмента, которые он внедряет в команду на этой неделе, и спецоффер на корпоративное обучение, чтобы продолжить с командой.
+          </p>
+
+          <div class="mt-8 grid sm:grid-cols-3 gap-4">
+            <div class="bg-white/70 backdrop-blur rounded-2xl p-5 border border-amber-500/15">
+              <div class="text-3xl font-semibold text-amber-600">3</div>
+              <div class="text-xs text-ink/60 mt-1 leading-snug">инструмента в&nbsp;команду на&nbsp;неделю</div>
+            </div>
+            <div class="bg-white/70 backdrop-blur rounded-2xl p-5 border border-amber-500/15">
+              <div class="text-3xl font-semibold text-amber-600">9</div>
+              <div class="text-xs text-ink/60 mt-1 leading-snug">артефактов<br>с&nbsp;интенсива</div>
+            </div>
+            <div class="bg-white/70 backdrop-blur rounded-2xl p-5 border border-amber-500/15">
+              <div class="text-3xl font-semibold text-amber-600">−40k ₽</div>
+              <div class="text-xs text-ink/60 mt-1 leading-snug">зачёт в&nbsp;корп.&nbsp;обучение</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trophy / target illustration -->
+        <div class="hidden lg:flex items-center justify-center">
+          <div class="relative w-[260px] h-[260px]">
+            <svg viewBox="0 0 260 260" class="w-full h-full">
+              <defs>
+                <linearGradient id="trophyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FBBF24"/>
+                  <stop offset="1" stop-color="#D97706"/>
+                </linearGradient>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F59E0B" stop-opacity="0.4"/>
+                  <stop offset="1" stop-color="#EF4444" stop-opacity="0.3"/>
+                </linearGradient>
+              </defs>
+              <!-- glow ring -->
+              <circle cx="130" cy="130" r="115" fill="none" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="4 4"/>
+              <circle cx="130" cy="130" r="95" fill="none" stroke="rgba(245,158,11,0.30)" stroke-width="1.5"/>
+
+              <!-- target -->
+              <circle cx="130" cy="130" r="70" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+              <circle cx="130" cy="130" r="50" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+              <circle cx="130" cy="130" r="30" fill="#FCD34D"/>
+              <circle cx="130" cy="130" r="12" fill="#EF4444"/>
+
+              <!-- arrow -->
+              <g transform="rotate(-30 130 130)">
+                <line x1="60" y1="130" x2="160" y2="130" stroke="url(#trophyGrad)" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="160,130 150,123 150,137" fill="url(#trophyGrad)"/>
+                <polygon points="60,130 70,124 65,130 70,136" fill="url(#trophyGrad)"/>
+              </g>
+
+              <!-- sparkles -->
+              <g fill="#F59E0B">
+                <path d="M30 50 L33 56 L39 59 L33 62 L30 68 L27 62 L21 59 L27 56 Z"/>
+                <path d="M220 70 L222 75 L227 77 L222 79 L220 84 L218 79 L213 77 L218 75 Z"/>
+                <path d="M40 200 L42 205 L47 207 L42 209 L40 214 L38 209 L33 207 L38 205 Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SAFETY (на тёмном) ===================== -->
+<section class="relative bg-deepblue text-white py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 halftone halftone-mask-bottom opacity-40 pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="reveal bg-white text-ink rounded-3xl p-8 lg:p-10 flex flex-col lg:flex-row gap-8 lg:gap-10 items-center">
+      <div class="shrink-0 w-[200px] h-[200px] relative">
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+          <defs>
+            <linearGradient id="cubeFace1b" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EAF5"/>
+            </linearGradient>
+            <linearGradient id="cubeFace2b" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D5DAEB"/><stop offset="1" stop-color="#A8B0CC"/>
+            </linearGradient>
+            <linearGradient id="cubeFace3b" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C0C7DD"/><stop offset="1" stop-color="#8B94B4"/>
+            </linearGradient>
+            <linearGradient id="shieldGradB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="100" rx="92" ry="35" fill="none" stroke="rgba(16,185,129,0.45)" stroke-width="1.5" transform="rotate(-20 100 100)"/>
+          <ellipse cx="100" cy="100" rx="92" ry="35" fill="none" stroke="rgba(16,185,129,0.30)" stroke-width="1.5" transform="rotate(20 100 100)"/>
+          <ellipse cx="100" cy="100" rx="92" ry="35" fill="none" stroke="rgba(16,185,129,0.20)" stroke-width="1.5" transform="rotate(60 100 100)"/>
+          <g>
+            <polygon points="100,40 150,65 100,90 50,65" fill="url(#cubeFace1b)" stroke="rgba(10,11,18,0.15)" stroke-width="1"/>
+            <polygon points="50,65 100,90 100,150 50,125" fill="url(#cubeFace2b)" stroke="rgba(10,11,18,0.10)" stroke-width="1"/>
+            <polygon points="150,65 100,90 100,150 150,125" fill="url(#cubeFace3b)" stroke="rgba(10,11,18,0.10)" stroke-width="1"/>
+          </g>
+          <g transform="translate(60 90)">
+            <path d="M 40 0 L 80 12 L 80 38 Q 80 60 40 76 Q 0 60 0 38 L 0 12 Z" fill="url(#shieldGradB)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+            <path d="M 25 32 L 38 45 L 60 22" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="inline-block text-xs font-mono text-ink/50 tracking-widest mb-3">БЕЗОПАСНОСТЬ</span>
+        <h3 class="text-xl md:text-2xl font-semibold tracking-tight mb-3">Безопасность данных пациентов — отдельный блок дня</h3>
+        <p class="text-sm md:text-base text-ink/70 leading-relaxed max-w-3xl">
+          Что можно загружать в ИИ, а что нельзя по 152-ФЗ и врачебной тайне. Что прописать в регламенте клиники, чтобы не нарваться на штраф. Открываем день именно с этого, чтобы дальше работать спокойно.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARTIFACTS — light bento ===================== -->
+<section class="relative bg-cream py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-20 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal">
+      <span class="section-tag-light mb-8">Что вы унесёте</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">
+        9 готовых инструментов<br>
+        <span class="num-gradient-light">под вашу клинику</span>
+      </h2>
+      <p class="mt-8 text-lg md:text-xl max-w-3xl leading-relaxed text-ink/70">
+        Каждый артефакт сделан вашими руками в зале и работает с понедельника.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-16">
+
+      <!-- 01 — DARK card with 8Digital logo -->
+      <div class="reveal artifact-light md:col-span-2 lg:col-span-2 bg-ink text-white border-ink relative overflow-hidden">
+        <div class="absolute inset-0 halftone halftone-mask-radial opacity-25 pointer-events-none"></div>
+        <div class="relative flex items-start justify-between mb-6">
+          <img src="logos/8digital-light.svg" alt="8 Digital" class="h-9 w-auto">
+          <span class="text-xs font-mono opacity-50 tracking-widest">01</span>
+        </div>
+        <h4 class="relative text-2xl md:text-3xl font-semibold leading-tight tracking-tight">Аккаунт на платформе 8 Digital</h4>
+        <p class="relative mt-3 text-sm md:text-base opacity-75 leading-relaxed">ChatGPT, Claude, Gemini и Perplexity в одном окне за токены вместо 5 отдельных подписок.</p>
+        <div class="relative mt-5 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono">ChatGPT</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono">Claude</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono">Gemini</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-mono">Perplexity</span>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1 artifact-light">
+        <div class="icon-premium icon-violet mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4a2 2 0 0 1 2-2h2v20H5a2 2 0 0 1-2-2V4zm6-2h6v20H9V2zm8 0h2a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2V2z" opacity=".4"/><circle cx="6" cy="7" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="18" cy="7" r="1.2"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">02</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">Личная библиотека 5 рабочих запросов</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Под реальные задачи вашей клиники.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2 artifact-light">
+        <div class="icon-premium icon-cyan mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="13" width="4" height="8" rx="1.5" opacity=".5"/><rect x="10" y="8" width="4" height="13" rx="1.5" opacity=".75"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">03</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">Разбор отчёта клиники с 3–5 точками слива</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Воронка пациента в цифрах.</p>
+      </div>
+
+      <div class="reveal artifact-light">
+        <div class="icon-premium icon-emerald mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path opacity=".4" d="M2 12c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10S2 17.5 2 12z"/><path d="M12 5l1.8 4.2L18 11l-4.2 1.8L12 17l-1.8-4.2L6 11l4.2-1.8L12 5z"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">04</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">Исследование конкурентов в Воронеже</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Цены, услуги, позиционирование, точки роста.</p>
+      </div>
+
+      <div class="reveal reveal-delay-1 artifact-light">
+        <div class="icon-premium icon-indigo mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="17" r="3" opacity=".7"/><circle cx="19" cy="17" r="3" opacity=".7"/><line x1="12" y1="9" x2="5" y2="14" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="12" y1="9" x2="19" y2="14" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="8" y1="17" x2="16" y2="17" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">05</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">База знаний клиники в проекте</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Регламенты, протоколы, должностные — в одном месте.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2 artifact-light md:col-span-2 lg:col-span-2" style="background:linear-gradient(135deg,rgba(167,139,250,0.06),rgba(59,91,255,0.06));border-color:rgba(167,139,250,0.25);">
+        <div class="flex items-start justify-between mb-6">
+          <div class="icon-premium icon-violet">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path opacity=".4" d="M5.5 3h13a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-9l-5 4V6a3 3 0 0 1 3-3z"/><circle cx="9" cy="11" r="1.4"/><circle cx="13" cy="11" r="1.4"/><circle cx="17" cy="11" r="1.4"/></svg>
+          </div>
+          <span class="text-xs font-mono text-ink/40 tracking-widest">06</span>
+        </div>
+        <h4 class="text-2xl md:text-3xl font-semibold leading-tight tracking-tight">Реактивационная кампания на 200–500 пациентов</h4>
+        <p class="mt-3 text-sm md:text-base text-ink/65 leading-relaxed">Сегменты, тексты SMS, email и WhatsApp, скрипты звонков, календарь касаний на 2 недели.</p>
+      </div>
+
+      <div class="reveal artifact-light">
+        <div class="icon-premium icon-rose mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path opacity=".5" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><polygon points="12 7 13.4 10.2 17 10.5 14.3 12.7 15.1 16 12 14.3 8.9 16 9.7 12.7 7 10.5 10.6 10.2"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">07</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">Ответы на 10–20 актуальных отзывов</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">Яндекс.Карты, 2ГИС, ПроДокторов.</p>
+      </div>
+
+      <div class="reveal reveal-delay-1 artifact-light">
+        <div class="icon-premium icon-green mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect opacity=".5" x="4" y="3" width="16" height="18" rx="2"/><path d="M7 9h7v1.5H7zM7 13h10v1.5H7zM7 17h6v1.5H7z" fill="white"/><circle cx="17.5" cy="9.5" r="2" fill="white"/><path d="M16.5 9.5l.7.7 1.4-1.4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">08</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">Чек-лист разбора звонка администратора</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">+ скрипты допродажи и возврата.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2 artifact-light" style="background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(245,158,11,0.04));border-color:rgba(245,158,11,0.25);">
+        <div class="icon-premium icon-amber mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path opacity=".5" d="M19 4h-1V3a1 1 0 0 0-2 0v1H8V3a1 1 0 0 0-2 0v1H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3z"/><path d="M12 11l-4 4 1.4 1.4L11 14.8V19h2v-4.2l1.6 1.6L16 15z"/></svg>
+        </div>
+        <span class="text-xs font-mono text-ink/40 tracking-widest">09</span>
+        <h4 class="mt-3 text-lg md:text-xl font-semibold leading-snug">План внедрения 3 инструментов</h4>
+        <p class="mt-2 text-sm text-ink/60 leading-relaxed">В команду на ближайшую неделю.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEAKER — light section, dark card inside ===================== -->
+<section class="relative bg-cream py-24 md:py-32 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-15 pointer-events-none"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="reveal mb-10">
+      <span class="section-tag-light mb-6">Ведущий</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[60px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">Кто ведёт интенсив</h2>
+    </div>
+
+    <div class="reveal bg-deepblue text-white rounded-[32px] p-8 md:p-12 relative overflow-hidden shadow-[0_40px_80px_-30px_rgba(23,27,61,0.45)]">
+      <div class="absolute inset-0 halftone halftone-mask-radial opacity-30 pointer-events-none"></div>
+      <div class="orb animate-glow-pulse" style="width:400px;height:400px;background:rgba(91,123,255,0.20);top:-100px;right:-100px;"></div>
+
+      <div class="relative grid lg:grid-cols-[360px_1fr] gap-10 lg:gap-14 items-start">
+        <div class="gradient-border p-5 rounded-3xl">
+          <div class="speaker-photo"></div>
+          <div class="px-2 pt-5 pb-1">
+            <h3 class="text-2xl font-semibold tracking-tight">Максим Драница</h3>
+            <p class="mt-2 text-sm opacity-70 leading-relaxed">Основатель 8 Digital. Эксперт по внедрению ИИ в бизнес-процессы.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <p class="text-lg md:text-xl leading-relaxed opacity-90">
+            17 лет в предпринимательстве. Запустил и вывел в прибыль строительный бизнес с командой 60+ человек. С 2024 года — компания 8 Digital, которая внедряет ИИ в операционные процессы российских компаний.
+          </p>
+          <p class="text-lg md:text-xl leading-relaxed opacity-90">
+            Провёл десятки интенсивов и стратегических сессий по ИИ для собственников и руководителей. Среди клиентов — медицинские центры, торговые сети, девелоперы и B2B-сервисы.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 md:gap-4 mt-6">
+            <!-- 17 лет — синий градиент -->
+            <div class="relative p-5 md:p-6 rounded-2xl bg-gradient-to-br from-accent/30 to-accent/5 border border-accent/30 overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-accent/20 blur-2xl"></div>
+              <div class="relative text-4xl md:text-5xl font-semibold tracking-tight" style="background:linear-gradient(135deg,#FFFFFF 0%,#5B7BFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">17</div>
+              <div class="relative text-xs opacity-75 mt-2 leading-snug">лет в&nbsp;бизнесе</div>
+            </div>
+            <!-- 100+ — фиолетовый -->
+            <div class="relative p-5 md:p-6 rounded-2xl bg-gradient-to-br from-purple-500/30 to-pink-500/10 border border-purple-400/30 overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-purple-500/20 blur-2xl"></div>
+              <div class="relative text-4xl md:text-5xl font-semibold tracking-tight" style="background:linear-gradient(135deg,#FFFFFF 0%,#C084FC 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">100+</div>
+              <div class="relative text-xs opacity-75 mt-2 leading-snug">обученных команд</div>
+            </div>
+            <!-- 8 направлений — янтарный -->
+            <div class="relative p-5 md:p-6 rounded-2xl bg-gradient-to-br from-amber-500/30 to-red-500/10 border border-amber-400/30 overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-amber-500/20 blur-2xl"></div>
+              <div class="relative text-4xl md:text-5xl font-semibold tracking-tight" style="background:linear-gradient(135deg,#FFFFFF 0%,#FBBF24 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">8</div>
+              <div class="relative text-xs opacity-75 mt-2 leading-snug">направлений автоматизации</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing" class="relative bg-cream py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone-light opacity-20 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal">
+      <span class="section-tag-light mb-8">Условия</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">Сколько стоит</h2>
+      <p class="mt-8 text-lg md:text-xl max-w-3xl leading-relaxed text-ink/70">Стоимость интенсива возвращается зачётом в первый платёж корпоративного обучения от 8 Digital.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5 mt-16">
+      <div class="reveal lift-light light-card flex flex-col">
+        <span class="text-xs font-mono tracking-widest uppercase text-ink/50">1 участник</span>
+        <h3 class="mt-3 text-2xl font-semibold tracking-tight">Стандарт</h3>
+        <div class="mt-7 flex items-baseline gap-2">
+          <span class="text-5xl font-semibold tracking-tight">40 000 ₽</span>
+        </div>
+        <p class="mt-2 text-sm text-ink/55">за один день практики</p>
+        <ul class="mt-8 space-y-3 text-sm text-ink/80 flex-1">
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>7,5 часов практики со своего ноутбука</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>9 готовых артефактов под клинику</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Аккаунт на платформе 8 Digital</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Кофе-брейки и обед</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Сертификат участника</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Зачёт стоимости в корп. обучение в течение 14 дней</li>
+        </ul>
+        <a href="#cta" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-ink/5 text-ink font-semibold hover:bg-ink/10 transition">Забронировать место</a>
+      </div>
+
+      <div class="reveal reveal-delay-1 lift-light relative p-9 rounded-3xl flex flex-col bg-ink text-white shadow-[0_30px_80px_-20px_rgba(91,123,255,0.5)]">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-gradient-to-r from-accent to-glow text-white text-xs font-semibold tracking-widest uppercase">Выгодно</span>
+        <span class="text-xs font-mono tracking-widest uppercase opacity-60">2 участника</span>
+        <h3 class="mt-3 text-2xl font-semibold tracking-tight">Команда</h3>
+        <div class="mt-7 flex items-baseline gap-2">
+          <span class="text-5xl font-semibold tracking-tight num-gradient">70 000 ₽</span>
+        </div>
+        <p class="mt-2 text-sm opacity-60">экономия 10 000 ₽ против двух мест по отдельности</p>
+        <ul class="mt-8 space-y-3 text-sm flex-1 opacity-90">
+          <li class="flex gap-3"><span class="text-glow">✓</span>Всё из тарифа «Стандарт» × 2</li>
+          <li class="flex gap-3"><span class="text-glow">✓</span>Два места для собственника + руководителя</li>
+          <li class="flex gap-3"><span class="text-glow">✓</span>Совместный разбор вашей клиники в зале (приоритет)</li>
+          <li class="flex gap-3"><span class="text-glow">✓</span>Зачёт всей суммы в корпоративное обучение</li>
+        </ul>
+        <a href="#cta" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white text-ink font-semibold hover:bg-white/90 transition">Забронировать места</a>
+      </div>
+
+      <div class="reveal reveal-delay-2 lift-light light-card flex flex-col">
+        <span class="text-xs font-mono tracking-widest uppercase text-ink/50">VIP</span>
+        <h3 class="mt-3 text-2xl font-semibold tracking-tight">Личный разбор</h3>
+        <div class="mt-7 flex items-baseline gap-2">
+          <span class="text-5xl font-semibold tracking-tight">60 000 ₽</span>
+        </div>
+        <p class="mt-2 text-sm text-ink/55">с гарантированным разбором клиники в зале</p>
+        <ul class="mt-8 space-y-3 text-sm text-ink/80 flex-1">
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Всё из тарифа «Стандарт»</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Гарантированный личный разбор вашей клиники в зале</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Часовая стратегическая сессия с Максимом после</li>
+          <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Приоритет в группе при оплате</li>
+        </ul>
+        <a href="#cta" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-ink/5 text-ink font-semibold hover:bg-ink/10 transition">Забронировать VIP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="relative bg-warm py-28 md:py-36 overflow-hidden">
+  <div class="absolute inset-0 halftone-warm opacity-20 halftone-mask-bottom pointer-events-none"></div>
+
+  <div class="relative max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal">
+      <span class="section-tag-light mb-8">FAQ</span>
+      <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em]">Частые вопросы</h2>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3">
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">Я никогда не пользовался ИИ. Я разберусь?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Да. Первый блок дня посвящён базе — что такое запрос и контекст без технических терминов. Все примеры показываем на медицинских кейсах. В зале работает ассистент, который помогает каждому.</p>
+      </details>
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">У меня нет данных моей клиники с собой. Что я буду делать?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Мы подготовили учебный кейс «Клиника Здоровье+» с реалистичными данными: выручка, расписание, база пациентов, отзывы, регламенты. Каждый, у кого нет своих данных под рукой, работает на нём.</p>
+      </details>
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">Что брать с собой?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Ноутбук с зарядкой, рабочий телефон, доступ к корпоративной почте. Платформу с нейросетями, учебные кейсы, материалы — выдаём в зале. Вода, кофе, обед включены.</p>
+      </details>
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">Можно ли использовать ИИ с данными пациентов? Это законно?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Это отдельный блок дня. Разбираем, что можно загружать в ИИ, а что нельзя по 152-ФЗ и врачебной тайне. Что прописать в регламенте клиники. Какие данные обезличивать перед загрузкой.</p>
+      </details>
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">Что если в день интенсива я не смогу прийти?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Интенсив проводится один раз в Воронеже 4 июня. При отмене за 7 дней — возврат 100%. За 3–7 дней — возврат 50% или перенос места на сотрудника. Менее 3 дней — место можно передать коллеге.</p>
+      </details>
+      <details class="reveal bg-white rounded-2xl p-7 border border-ink/5">
+        <summary class="flex items-start justify-between gap-4">
+          <h4 class="text-lg md:text-xl font-semibold tracking-tight">Что входит в зачёт стоимости в корп. обучение?</h4>
+          <span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center text-xl leading-none">+</span>
+        </summary>
+        <p class="mt-4 text-ink/70 leading-relaxed">Если в течение 14 дней после интенсива вы заключаете договор на корпоративное обучение команды от 8 Digital — стоимость интенсива (40 000 ₽ за каждого участника от вашей клиники) засчитывается в первый платёж.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section id="cta" class="relative overflow-hidden hero-bg text-white py-28 md:py-40">
+  <div class="hero-glow-right"></div>
+  <div class="absolute inset-0 halftone halftone-mask-radial opacity-50 pointer-events-none"></div>
+  <div class="orb animate-glow-pulse" style="width:600px;height:600px;background:rgba(91,123,255,0.40);top:50%;left:50%;transform:translate(-50%,-50%);animation-duration:6s;"></div>
+
+  <div class="relative max-w-5xl mx-auto px-5 sm:px-8 text-center reveal">
+    <span class="inline-flex mx-auto items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/40 text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-red-300">
+      <span class="inline-block w-2 h-2 bg-red-500 rounded-full red-pulse"></span>
+      Осталось всего 12 мест · 4 июня · Воронеж
+    </span>
+
+    <h2 class="mt-10 text-4xl md:text-5xl lg:text-[72px] font-semibold leading-[1.04] tracking-[-0.035em]">
+      Один день,<br>
+      <span class="num-gradient">который меняет подход к&nbsp;управлению клиникой</span>
+    </h2>
+
+    <p data-form-title class="mt-10 text-lg md:text-xl opacity-85 max-w-3xl mx-auto leading-relaxed">
+      Оставьте заявку — позвоним в течение дня, расскажем формат, забронируем место и пришлём счёт на оплату.
+    </p>
+
+    <form class="mt-12 max-w-2xl mx-auto flex flex-col gap-3" data-lead-form>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input name="name" type="text" required placeholder="ИМЯ" class="flex-1 px-5 py-4 rounded-full glass placeholder-white/40 text-white text-base text-sm font-medium tracking-wide">
+        <input name="phone" type="tel" required placeholder="ТЕЛЕФОН" class="flex-1 px-5 py-4 rounded-full glass placeholder-white/40 text-white text-base text-sm font-medium tracking-wide">
+      </div>
+      <input name="telegram" type="text" placeholder="НИК В TELEGRAM (необязательно)" class="px-5 py-4 rounded-full glass placeholder-white/40 text-white text-base text-sm font-medium tracking-wide">
+      <button type="submit" class="px-7 py-4 rounded-full btn-shimmer text-black font-semibold tracking-wide hover:scale-[1.02] transition whitespace-nowrap">
+        ОСТАВИТЬ ЗАЯВКУ
+      </button>
+    </form>
+
+    <p class="mt-4 text-xs opacity-60">
+      Нажимая кнопку, вы соглашаетесь с <a href="#" class="underline hover:opacity-100">политикой обработки персональных данных</a>
+    </p>
+
+    <!-- Success state -->
+    <div data-lead-success class="hidden flex-col items-center text-center max-w-xl mx-auto mt-12">
+      <div class="w-20 h-20 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mb-6">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="text-3xl md:text-4xl font-semibold tracking-tight">Заявка принята</h3>
+      <p class="mt-4 text-base md:text-lg opacity-80 leading-relaxed">
+        Свяжемся с вами в течение дня. Если хотите ускорить — напишите нам напрямую в Telegram, ваши данные уже будут в обращении.
+      </p>
+      <a data-tg-link href="https://t.me/DariaAI_marketing" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white text-black font-semibold tracking-wide hover:scale-[1.02] transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.464.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Перейти в Telegram
+      </a>
+      <button data-reset-form class="mt-4 text-xs opacity-50 hover:opacity-80 underline">Отправить ещё одну заявку</button>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-ink text-white border-t border-white/10 py-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm opacity-70">
+    <div class="flex items-center gap-3">
+      <img src="logos/8digital-light.svg" alt="8 Digital" class="h-7 w-auto">
+      <span class="opacity-50">© 2026 8 Digital. Все права защищены.</span>
+    </div>
+    <div class="flex gap-6">
+      <a href="#" class="hover:opacity-100">Политика конфиденциальности</a>
+      <a href="#" class="hover:opacity-100">Контакты</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============== LEAD FORM HANDLER ==============
+  // 1) On submit: sends form data to webhook (so the team sees the lead)
+  // 2) Replaces the form with a success state + a Telegram button (user-triggered, not auto-popup)
+  const TELEGRAM_URL = 'https://t.me/DariaAI_marketing';
+
+  // ⚠️ SET THIS: paste your n8n webhook URL (or Formspree/Web3Forms) here.
+  // Until you set it, the form still works — leads just won't be saved anywhere.
+  const WEBHOOK_URL = ''; // <— paste URL here
+
+  document.querySelectorAll('form[data-lead-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'ОТПРАВЛЯЕМ…'; }
+
+      const formData = Object.fromEntries(new FormData(form));
+      const payload = {
+        ...formData,
+        source: 'voronezh-intensive-landing',
+        page_url: window.location.href,
+        submitted_at: new Date().toISOString(),
+      };
+
+      // Send to webhook (silently, don't block UI on errors)
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+        } catch (err) {
+          console.error('[lead-form] webhook failed', err);
+        }
+      } else {
+        console.warn('[lead-form] WEBHOOK_URL is empty. Lead is not saved anywhere.');
+      }
+
+      // Build pre-filled Telegram link with user's data
+      const tgMessage = encodeURIComponent(
+        `Здравствуйте! Хочу записаться на интенсив 4 июня в Воронеже.\n\n` +
+        (payload.name     ? `Имя: ${payload.name}\n`          : '') +
+        (payload.phone    ? `Телефон: ${payload.phone}\n`     : '') +
+        (payload.telegram ? `Telegram: ${payload.telegram}\n` : '')
+      );
+
+      // Show success state, hide form
+      const container = form.closest('[id], section') || form.parentElement;
+      const successEl = container.querySelector('[data-lead-success]');
+      const titleEl = container.querySelector('[data-form-title]');
+      const policyEl = form.parentElement.querySelector('p.text-xs');
+
+      if (successEl) {
+        const tgLink = successEl.querySelector('[data-tg-link]');
+        if (tgLink) {
+          tgLink.href = `${TELEGRAM_URL}?text=${tgMessage}`;
+        }
+        form.classList.add('hidden');
+        if (titleEl) titleEl.classList.add('hidden');
+        if (policyEl) policyEl.classList.add('hidden');
+        successEl.classList.remove('hidden');
+        successEl.classList.add('flex');
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = originalText; }
+      form.reset();
+    });
+  });
+
+  // "Submit another" button — restore form
+  document.querySelectorAll('[data-reset-form]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const success = btn.closest('[data-lead-success]');
+      if (!success) return;
+      const container = success.closest('[id], section') || success.parentElement;
+      const form = container.querySelector('form[data-lead-form]');
+      const titleEl = container.querySelector('[data-form-title]');
+      const policyEl = form && form.parentElement.querySelector('p.text-xs');
+      if (form) form.classList.remove('hidden');
+      if (titleEl) titleEl.classList.remove('hidden');
+      if (policyEl) policyEl.classList.remove('hidden');
+      success.classList.add('hidden');
+      success.classList.remove('flex');
+    });
+  });
+
+  // ============== REVEAL / COUNTERS / PARALLAX ==============
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el) => io.observe(el));
+
+  const counters = document.querySelectorAll('[data-counter]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.counter);
+      const suffix = el.dataset.suffix || '';
+      const isFloat = !Number.isInteger(target);
+      const duration = 1400;
+      const startTime = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = target * eased;
+        el.textContent = (isFloat ? value.toFixed(1).replace('.', ',') : Math.round(value)) + (suffix ? ' ' + suffix : '');
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = (isFloat ? target.toString().replace('.', ',') : target) + (suffix ? ' ' + suffix : '');
+      };
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach((c) => counterIO.observe(c));
+
+  const orbs = document.querySelectorAll('.orb');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        orbs.forEach((orb, i) => {
+          orb.style.transform = `translateY(${y * (i % 2 === 0 ? 0.05 : -0.04)}px)`;
+        });
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+</script>
+
+</body>
+</html>
