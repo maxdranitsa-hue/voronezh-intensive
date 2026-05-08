@@ -1346,9 +1346,8 @@
   // 2) Replaces the form with a success state + a Telegram button (user-triggered, not auto-popup)
   const TELEGRAM_URL = 'https://t.me/DariaAI_marketing';
 
-  // ⚠️ SET THIS: paste your n8n webhook URL (or Formspree/Web3Forms) here.
-  // Until you set it, the form still works — leads just won't be saved anywhere.
-  const WEBHOOK_URL = ''; // <— paste URL here
+  // n8n webhook — leads go to Max Telegram Bot (chat 396007624)
+  const WEBHOOK_URL = 'https://primary-production-7202.up.railway.app/webhook/voronezh-lead';
 
   document.querySelectorAll('form[data-lead-form]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
