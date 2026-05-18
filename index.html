@@ -395,19 +395,20 @@
       <!-- Brighter badge with red urgency dot -->
       <span class="hero-badge self-start">
         <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-red-500 red-pulse"></span>
-        Интенсив · 4 июня · Воронеж
+        ИИ-интенсив · 4 июня · Воронеж
       </span>
 
       <h1 class="text-[60px] xs:text-[72px] md:text-[92px] lg:text-[108px] font-semibold leading-[0.95] tracking-[-0.045em]">
         Интенсив<br>
-        для <span class="text-gradient-blue">бизнеса</span>
+        по <span class="text-gradient-blue">ИИ</span>
         <span class="inline-block sparkle text-glow ml-2 align-middle">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
-        </span>
+        </span><br>
+        для бизнеса
       </h1>
 
       <p class="text-2xl xs:text-3xl md:text-[36px] lg:text-[40px] font-medium leading-[1.15] tracking-[-0.03em] opacity-90">
-        8 Digital ИИ Интенсив&nbsp;· Воронеж, 4&nbsp;июня
+        Для собственников и&nbsp;руководителей
       </p>
 
       <p class="text-base xs:text-lg lg:text-[19px] font-medium opacity-85 max-w-[640px] leading-[1.5]">
@@ -555,7 +556,7 @@
       <span class="section-tag-light mb-8">Контекст</span>
       <h2 class="mt-6 text-4xl md:text-5xl lg:text-[64px] font-semibold leading-[1.05] tracking-[-0.035em] max-w-4xl">
         Пока ваш бизнес<br>работает по-старому,<br>
-        <span class="num-gradient-light">соседняя считает выручку с&nbsp;ИИ</span>
+        <span class="num-gradient-light">соседний уже увеличил прибыль с&nbsp;ИИ</span>
       </h2>
       <p class="mt-8 text-lg md:text-xl max-w-3xl leading-relaxed text-ink/70">
         ИИ перестал быть будущим. В 2026 году он заполняет документы с голоса, обзванивает клиентов вместо администратора, отвечает на отзывы за минуты и подсвечивает руководителю, где сливается выручка. Те, кто внедрит первыми, получают преимущество в команде, скорости решений и операционной экономике.
@@ -1177,13 +1178,7 @@
           <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Сертификат участника</li>
           <li class="flex gap-3"><span class="text-emerald-500 font-bold">✓</span>Зачёт стоимости в корп. обучение в течение 14 дней</li>
         </ul>
-        <a href="#cta" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-ink/5 text-ink font-semibold hover:bg-ink/10 transition">Забронировать место</a>
-        <div class="mt-4 flex items-center justify-center gap-2 text-xs text-ink/55">
-          <span>Или оплатить онлайн:</span>
-          <a href="https://8digitalai.getcourse.ru/intensiv_0406_pay" target="_blank" rel="noopener" class="underline hover:text-ink transition">физлицо</a>
-          <span class="opacity-40">/</span>
-          <a href="https://8digitalai.getcourse.ru/intensiv_0406_payUr" target="_blank" rel="noopener" class="underline hover:text-ink transition">юрлицо</a>
-        </div>
+        <button type="button" onclick="openPayModal()" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-accent text-white font-semibold hover:bg-accent/90 transition shadow-lg shadow-accent/25">Забронировать место</button>
       </div>
 
       <div class="reveal reveal-delay-1 lift-light relative p-9 rounded-3xl flex flex-col bg-ink text-white shadow-[0_30px_80px_-20px_rgba(91,123,255,0.5)]">
@@ -1200,13 +1195,7 @@
           <li class="flex gap-3"><span class="text-glow">✓</span>Часовая стратегическая сессия с Максимом после интенсива</li>
           <li class="flex gap-3"><span class="text-glow">✓</span>Приоритет в группе при оплате</li>
         </ul>
-        <a href="#cta" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white text-ink font-semibold hover:bg-white/90 transition">Забронировать VIP</a>
-        <div class="mt-4 flex items-center justify-center gap-2 text-xs opacity-55">
-          <span>Или оплатить онлайн:</span>
-          <a href="https://8digitalai.getcourse.ru/intensiv_0406_pay" target="_blank" rel="noopener" class="underline hover:opacity-100 transition">физлицо</a>
-          <span class="opacity-40">/</span>
-          <a href="https://8digitalai.getcourse.ru/intensiv_0406_payUr" target="_blank" rel="noopener" class="underline hover:opacity-100 transition">юрлицо</a>
-        </div>
+        <button type="button" onclick="openPayModal()" class="mt-8 inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white text-ink font-semibold hover:bg-white/90 transition shadow-lg shadow-white/10">Забронировать VIP</button>
       </div>
     </div>
   </div>
@@ -1305,11 +1294,22 @@
       Нажимая кнопку, вы соглашаетесь с <a href="#" class="underline hover:opacity-100">политикой обработки персональных данных</a>
     </p>
 
-    <div class="mt-6 flex items-center justify-center gap-3 text-sm opacity-75">
-      <span class="opacity-70">Или оплатите онлайн:</span>
-      <a href="https://8digitalai.getcourse.ru/intensiv_0406_pay" target="_blank" rel="noopener" class="underline hover:opacity-100 transition">физлицо</a>
-      <span class="opacity-40">/</span>
-      <a href="https://8digitalai.getcourse.ru/intensiv_0406_payUr" target="_blank" rel="noopener" class="underline hover:opacity-100 transition">юрлицо</a>
+    <div class="mt-12 max-w-2xl mx-auto">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="flex-1 h-px bg-white/15"></div>
+        <span class="text-xs font-mono tracking-[0.2em] uppercase opacity-60">Или оплатить онлайн</span>
+        <div class="flex-1 h-px bg-white/15"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="https://8digitalai.getcourse.ru/intensiv_0406_pay" target="_blank" rel="noopener" class="inline-flex flex-col items-center justify-center px-5 py-4 rounded-2xl bg-glow/15 border border-glow/40 text-white font-semibold hover:bg-glow/25 hover:border-glow/60 transition">
+          <span class="text-base">Оплатить как физлицо</span>
+          <span class="text-[11px] font-mono opacity-70 mt-1">картой онлайн</span>
+        </a>
+        <a href="https://8digitalai.getcourse.ru/intensiv_0406_payUr" target="_blank" rel="noopener" class="inline-flex flex-col items-center justify-center px-5 py-4 rounded-2xl bg-emerald-400/15 border border-emerald-400/40 text-white font-semibold hover:bg-emerald-400/25 hover:border-emerald-400/60 transition">
+          <span class="text-base">Оплатить как юрлицо</span>
+          <span class="text-[11px] font-mono opacity-70 mt-1">по счёту</span>
+        </a>
+      </div>
     </div>
 
     <!-- Success state -->
@@ -1482,7 +1482,62 @@
       ticking = true;
     }
   });
+
+  // Payment choice modal
+  window.openPayModal = function () {
+    const m = document.getElementById('pay-modal');
+    if (!m) return;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closePayModal = function () {
+    const m = document.getElementById('pay-modal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+  window.handlePayBackdrop = function (e) {
+    if (e.target.id === 'pay-modal') window.closePayModal();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') window.closePayModal();
+  });
 </script>
+
+<!-- ===================== PAYMENT CHOICE MODAL ===================== -->
+<div id="pay-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-5 bg-black/70 backdrop-blur-sm" onclick="handlePayBackdrop(event)">
+  <div class="relative max-w-md w-full bg-white rounded-3xl p-7 sm:p-8 shadow-2xl">
+    <button type="button" onclick="closePayModal()" aria-label="Закрыть" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink/60 hover:text-ink transition text-xl leading-none">×</button>
+
+    <span class="inline-block text-[11px] font-mono tracking-[0.2em] uppercase text-ink/50">Бронирование</span>
+    <h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink leading-snug">Как будете оплачивать?</h3>
+    <p class="mt-3 text-sm text-ink/60 leading-relaxed">Выберите подходящий способ — откроем нужную страницу оплаты.</p>
+
+    <div class="mt-7 flex flex-col gap-3">
+      <a href="https://8digitalai.getcourse.ru/intensiv_0406_pay" target="_blank" rel="noopener" class="group inline-flex items-center justify-between px-5 py-4 rounded-2xl bg-accent/10 border-2 border-accent/30 hover:bg-accent/15 hover:border-accent/60 transition text-ink">
+        <span class="flex flex-col items-start text-left">
+          <span class="font-semibold text-base text-ink">Как физлицо</span>
+          <span class="text-xs text-ink/55 mt-0.5">картой онлайн</span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent group-hover:translate-x-1 transition shrink-0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="https://8digitalai.getcourse.ru/intensiv_0406_payUr" target="_blank" rel="noopener" class="group inline-flex items-center justify-between px-5 py-4 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/30 hover:bg-emerald-500/15 hover:border-emerald-500/60 transition text-ink">
+        <span class="flex flex-col items-start text-left">
+          <span class="font-semibold text-base text-ink">Как юрлицо</span>
+          <span class="text-xs text-ink/55 mt-0.5">по счёту от компании</span>
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-600 group-hover:translate-x-1 transition shrink-0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-6 pt-5 border-t border-ink/10 text-center">
+      <p class="text-xs text-ink/55 leading-relaxed">Хотите сначала обсудить с менеджером?</p>
+      <button type="button" onclick="closePayModal(); document.getElementById('cta').scrollIntoView({behavior:'smooth'});" class="mt-2 text-sm font-semibold text-accent hover:underline">Оставить заявку на звонок</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
